@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Abdelrahman Ahmed Salah — Full-Stack Web Developer</title>
+<meta name="description" content="Abdelrahman Ahmed Salah — Full-Stack Web Developer. Backend, security-focused, full project portfolio including the MO BY AHMED MAHMOUD BMW workshop platform."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<style>
+:root{
+  --bg-primary:#070a0f;
+  --bg-secondary:#0c1018;
+  --bg-card:#10151e;
+  --border:#1c2330;
+  --accent-cyan:#15c7e0;
+  --accent-violet:#7c6cf0;
+  --accent-gold:#d6a21c;
+  --text-primary:#ffffff;
+  --text-secondary:#9aa3b2;
+  --text-muted:#576074;
+  --success:#1fcf7a;
+  --radius:14px;
+  --radius-lg:20px;
+  --shadow:0 20px 54px rgba(0,0,0,.5);
+  --container:min(1180px,92vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg-primary);color:var(--text-primary);font-family:'Inter','Cairo',sans-serif;overflow-x:hidden;line-height:1.6}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px}
+.tech{font-family:'Rajdhani',sans-serif;letter-spacing:2px}
+.muted{color:var(--text-secondary)}
+.gold{color:var(--accent-gold)}
+.cyan{color:var(--accent-cyan)}
+.container{width:var(--container);margin-inline:auto}
+.section{padding:96px 0}
+.section-alt{background:var(--bg-secondary)}
+.kicker{font-family:'Rajdhani';font-size:13px;letter-spacing:4px;color:var(--accent-cyan);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--accent-cyan);display:inline-block}
+.section-heading{font-family:'Bebas Neue';font-size:clamp(34px,5vw,52px);line-height:1.05;margin-bottom:18px}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:500;height:76px;display:flex;align-items:center;background:rgba(7,10,15,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:.3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:var(--container);margin-inline:auto}
+.nav-brand{font-family:'Bebas Neue';font-size:20px;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.nav-brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-cyan);box-shadow:0 0 12px var(--accent-cyan)}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-family:'Rajdhani';font-size:13px;letter-spacing:2px;color:var(--text-secondary);text-transform:uppercase;transition:.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{padding:10px 22px;border-radius:50px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));color:#020308;font-family:'Rajdhani';font-weight:700;font-size:13px;letter-spacing:1px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{width:24px;height:2px;background:#fff;display:block;border-radius:2px}
+.mobile-nav{position:fixed;inset:0;z-index:490;background:rgba(7,10,15,.98);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.77,0,.175,1)}
+.mobile-nav.open{transform:translateY(0)}
+.mobile-nav a{font-family:'Bebas Neue';font-size:30px;letter-spacing:2px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:50px;font-weight:600;font-size:15px;border:1.5px solid transparent;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));color:#020308;box-shadow:0 10px 30px rgba(21,199,224,.3)}
+.btn.outline{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff}
+.btn.outline:hover{border-color:var(--accent-cyan);color:var(--accent-cyan)}
+.btn.whatsapp{background:#0fbf57;color:#fff}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;padding-top:76px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 18% 25%,rgba(21,199,224,.14) 0%,transparent 45%),radial-gradient(circle at 82% 75%,rgba(124,108,240,.14) 0%,transparent 45%)}
+.hero-grid{position:relative;z-index:2;text-align:center;max-width:780px;padding-inline:20px}
+.hero-overline{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:50px;background:rgba(21,199,224,.08);border:1px solid rgba(21,199,224,.25);font-family:'Rajdhani';font-size:13px;letter-spacing:2px;color:var(--accent-cyan);margin-bottom:26px}
+.hero-name{font-family:'Bebas Neue';font-size:clamp(44px,9vw,84px);line-height:1.02;margin-bottom:14px}
+.hero-name span{color:var(--accent-cyan)}
+.hero-role{font-family:'Rajdhani';font-size:clamp(16px,2.5vw,20px);letter-spacing:2px;color:var(--text-secondary);text-transform:uppercase;margin-bottom:22px}
+.hero-desc{font-family:'Cairo';font-size:16px;color:var(--text-secondary);max-width:560px;margin:0 auto 36px;line-height:1.9}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--border)}
+.hero-stat span{display:block;font-family:'Bebas Neue';font-size:30px;color:var(--accent-cyan)}
+.hero-stat small{font-family:'Rajdhani';font-size:12px;color:var(--text-muted);letter-spacing:1px}
+
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center}
+.about-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;position:relative;overflow:hidden}
+.about-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent-cyan),var(--accent-violet))}
+.about-card i{font-size:34px;color:var(--accent-cyan);margin-bottom:16px;display:block}
+.about-card h4{font-family:'Bebas Neue';font-size:20px;letter-spacing:1px;margin-bottom:8px}
+.about-card p{font-family:'Cairo';font-size:14px;color:var(--text-secondary)}
+.about-body p{font-family:'Cairo';font-size:16px;color:var(--text-secondary);line-height:2;margin-bottom:18px}
+.contact-mini{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+.contact-mini a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:50px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-family:'Rajdhani';font-size:13px;letter-spacing:1px;transition:.2s}
+.contact-mini a:hover{border-color:var(--accent-cyan);color:var(--accent-cyan)}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill-pill{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px;text-align:center;transition:.25s ease-in-out}
+.skill-pill:hover{border-color:var(--accent-cyan);transform:translateY(-3px)}
+.skill-pill i{font-size:26px;color:var(--accent-cyan);margin-bottom:10px;display:block}
+.skill-pill span{font-family:'Rajdhani';font-size:13px;letter-spacing:1px;color:var(--text-secondary)}
+
+/* ── FEATURED PROJECT ── */
+.project-hero{background:linear-gradient(135deg,rgba(21,199,224,.06),rgba(124,108,240,.05));border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(28px,4vw,48px);margin-bottom:40px}
+.project-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:50px;background:rgba(214,162,28,.1);border:1px solid rgba(214,162,28,.3);font-family:'Rajdhani';font-size:12px;letter-spacing:2px;color:var(--accent-gold);margin-bottom:18px;text-transform:uppercase}
+.project-title{font-family:'Bebas Neue';font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:10px}
+.project-sub{font-family:'Cairo';font-size:15px;color:var(--accent-cyan);margin-bottom:18px}
+.project-desc{font-family:'Cairo';font-size:15px;color:var(--text-secondary);line-height:1.9;max-width:780px;margin-bottom:28px}
+.project-stats{display:flex;gap:32px;flex-wrap:wrap}
+.project-stats div span{display:block;font-family:'Bebas Neue';font-size:28px;color:#fff}
+.project-stats div small{font-family:'Rajdhani';font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:40px}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px 26px;transition:transform .35s cubic-bezier(.4,0,.2,1),border-color .35s}
+.feature-card:hover{transform:translateY(-5px);border-color:rgba(21,199,224,.35)}
+.feature-icon{width:52px;height:52px;border-radius:16px 18px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;background:rgba(21,199,224,.1);border:1px solid rgba(21,199,224,.2);color:var(--accent-cyan)}
+.feature-card h4{font-family:'Bebas Neue';font-size:19px;letter-spacing:.5px;margin-bottom:10px}
+.feature-card p{font-family:'Cairo';font-size:13.5px;color:var(--text-secondary);line-height:1.85}
+
+.stack-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.stack-chip{padding:8px 16px;border-radius:50px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-family:'Rajdhani';font-size:12.5px;letter-spacing:1px;color:var(--text-secondary)}
+
+/* ── PREVIEW MODAL TRIGGER ── */
+.preview-trigger-wrap{margin-top:36px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-preview{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:50px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));color:#020308;font-family:'Rajdhani';font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.btn-preview:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(21,199,224,.35)}
+.btn-live{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:50px;border:1px solid rgba(21,199,224,.3);background:rgba(21,199,224,.06);color:var(--accent-cyan);font-family:'Rajdhani';font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:.25s}
+.btn-live:hover{border-color:var(--accent-cyan);background:rgba(21,199,224,.12)}
+
+/* ── PREVIEW MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:900;background:rgba(4,6,10,.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{width:min(860px,100%);background:var(--bg-secondary);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 1px rgba(21,199,224,.1);transform:translateY(36px) scale(.96);opacity:0;transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .38s ease;display:flex;flex-direction:column}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1);opacity:1}
+.modal-topbar{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--bg-card);border-bottom:1px solid var(--border);flex-shrink:0}
+.win-dots{display:flex;gap:7px}
+.win-dots span{width:12px;height:12px;border-radius:50%}
+.win-dots .wd-r{background:#ff5f57}
+.win-dots .wd-y{background:#febc2e}
+.win-dots .wd-g{background:#28c840}
+.modal-urlbar{flex:1;display:flex;align-items:center;gap:9px;background:var(--bg-primary);border:1px solid var(--border);border-radius:9px;padding:8px 14px}
+.modal-urlbar i{color:var(--accent-cyan);font-size:12px;flex-shrink:0}
+.modal-urlbar span{font-family:'Rajdhani';font-size:12.5px;letter-spacing:.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:18px;padding:6px 10px;border-radius:8px;transition:.2s;line-height:1;flex-shrink:0}
+.modal-close:hover{color:#fff;background:rgba(255,255,255,.08)}
+.modal-iframe-wrap{position:relative;flex:1;height:520px;background:var(--bg-primary)}
+.modal-iframe-wrap iframe{width:100%;height:100%;border:none;display:block}
+.modal-loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg-primary);z-index:2;transition:opacity .4s ease}
+.loader-ring{width:42px;height:42px;border:2px solid var(--border);border-top-color:var(--accent-cyan);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-family:'Rajdhani';font-size:12px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:var(--bg-card);border-top:1px solid var(--border);flex-shrink:0}
+.modal-live{display:flex;align-items:center;gap:9px;font-family:'Rajdhani';font-size:12px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--success);animation:livepulse 2s ease infinite;flex-shrink:0}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:.3}}
+.modal-open-link{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:50px;border:1px solid rgba(21,199,224,.3);background:rgba(21,199,224,.07);color:var(--accent-cyan);font-family:'Rajdhani';font-size:12px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:.2s}
+.modal-open-link:hover{background:rgba(21,199,224,.15);border-color:rgba(21,199,224,.5)}
+
+/* ── SECOND PROJECT (Delta-Sweet) ── */
+.ds-note{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;background:rgba(31,207,122,.08);border:1px solid rgba(31,207,122,.25);font-family:'Rajdhani';font-size:12px;letter-spacing:1.5px;color:var(--success);text-transform:uppercase;margin-bottom:18px}
+.ds-screens{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 36px}
+.ds-screen{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.ds-screen-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(0,0,0,.3);border-bottom:1px solid var(--border)}
+.ds-screen-bar .wd{width:9px;height:9px;border-radius:50%}
+.ds-screen-bar .wd-r{background:#ff5f57}.ds-screen-bar .wd-y{background:#febc2e}.ds-screen-bar .wd-g{background:#28c840}
+.ds-screen-label{font-family:'Rajdhani';font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-left:6px}
+.ds-screen-body{padding:20px;min-height:120px;display:flex;flex-direction:column;gap:10px}
+.ds-mock-row{height:10px;border-radius:4px;background:rgba(255,255,255,.06)}
+.ds-mock-row.short{width:55%}
+.ds-mock-row.accent{background:rgba(31,207,122,.2);width:35%}
+.ds-mock-tag{display:inline-block;padding:5px 12px;border-radius:50px;border:1px solid var(--border);font-family:'Rajdhani';font-size:11px;letter-spacing:1px;color:var(--text-muted)}
+.ds-mock-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ds-mock-stat{display:flex;gap:8px;align-items:center}
+.ds-mock-stat .num{font-family:'Bebas Neue';font-size:22px;color:var(--success)}
+.ds-mock-stat .lbl{font-family:'Rajdhani';font-size:11px;letter-spacing:1px;color:var(--text-muted)}
+@media(max-width:640px){.ds-screens{grid-template-columns:1fr}}
+
+/* ── CONTACT ── */
+.contact-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(32px,5vw,56px);text-align:center;position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(21,199,224,.1),transparent 60%)}
+.contact-methods{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:32px;position:relative;z-index:1}
+.contact-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius);padding:22px 28px;min-width:200px;transition:.25s ease-in-out}
+.contact-item:hover{border-color:var(--accent-cyan);transform:translateY(-2px)}
+.contact-item i{font-size:24px;color:var(--accent-cyan);margin-bottom:10px;display:block}
+.contact-item .label{font-family:'Rajdhani';font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px}
+.contact-item .value{font-family:'Cairo';font-size:14.5px;color:#fff;font-weight:600;word-break:break-all}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border);padding:36px 0;text-align:center}
+.footer p{font-family:'Rajdhani';font-size:13px;color:var(--text-muted);letter-spacing:1px}
+
+@media(max-width:900px){
+  .about-wrap{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:repeat(3,1fr)}
+  .feature-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:767px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-grid{grid-template-columns:1fr}
+  .project-stats{gap:22px}
+  .section{padding:72px 0}
+  .modal-iframe-wrap{height:380px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="dot"></span> ABDELRAHMAN.DEV</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#project">Project 01</a>
+      <a href="#project2">Project 02</a>
+      <a href="#project3">Project 03</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta" style="display:none" id="navCta">Hire Me</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="mlink">About</a>
+  <a href="#skills" class="mlink">Skills</a>
+  <a href="#project" class="mlink">Project 01</a>
+  <a href="#project2" class="mlink">Project 02</a>
+  <a href="#project3" class="mlink">Project 03</a>
+  <a href="#contact" class="mlink">Contact</a>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="previewOverlay" role="dialog" aria-modal="true" aria-label="Website Preview">
+  <div class="modal-box" id="previewBox">
+    <div class="modal-topbar">
+      <div class="win-dots">
+        <span class="wd-r"></span>
+        <span class="wd-y"></span>
+        <span class="wd-g"></span>
+      </div>
+      <div class="modal-urlbar">
+        <i class="fa-solid fa-lock"></i>
+        <span>steep-salad-0c35.bedoa0808.workers.dev</span>
+      </div>
+      <button class="modal-close" id="previewClose" aria-label="Close preview">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="modal-iframe-wrap">
+      <div class="modal-loader" id="previewLoader">
+        <div class="loader-ring"></div>
+        <div class="loader-txt">Loading site…</div>
+      </div>
+      <iframe
+        id="previewIframe"
+        src=""
+        data-src="https://steep-salad-0c35.bedoa0808.workers.dev"
+        title="MO BY AHMED MAHMOUD — Live Preview"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+      ></iframe>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-live"><span class="live-dot"></span> Live Preview</div>
+      <a class="modal-open-link" href="https://steep-salad-0c35.bedoa0808.workers.dev" target="_blank" rel="noopener">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Site
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-overline"><i class="fa-solid fa-code"></i> FULL-STACK WEB DEVELOPER</div>
+    <h1 class="hero-name">ABDELRAHMAN <span>AHMED SALAH</span></h1>
+    <div class="hero-role">Backend &amp; Security-Focused Full-Stack Developer</div>
+    <p class="hero-desc">
+      Building complete web platforms from backend to frontend — robust REST APIs, structured databases, and a sharp focus on security and data protection in every project.
+    </p>
+    <div class="hero-cta">
+      <a href="#project" class="btn primary"><i class="fa-solid fa-rocket"></i> View Featured Project</a>
+      <a href="#contact" class="btn outline"><i class="fa-solid fa-paper-plane"></i> Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span>50+</span><small>API ENDPOINTS BUILT</small></div>
+      <div class="hero-stat"><span>2</span><small>AUTH SYSTEMS DESIGNED</small></div>
+      <div class="hero-stat"><span>100%</span><small>SECURITY-AUDITED</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h4>Who I Am</h4>
+        <p>A Full-Stack developer with real-world experience building production web systems — from database design all the way to securing every API endpoint.</p>
+      </div>
+      <div class="about-body">
+        <div class="kicker">About Me</div>
+        <h2 class="section-heading">I Build Real Systems,<br>Not Just Pages</h2>
+        <p>
+          I'm Abdelrahman Ahmed Salah, a Full-Stack developer specializing in complete web platforms using Node.js, Express, and PostgreSQL,
+          with hands-on experience designing JWT authentication systems, managing data layers, and building complex admin dashboards.
+        </p>
+        <p>
+          My core edge is a focus on <span class="cyan">security from day one</span> —
+          protection against SQL Injection, XSS, Rate Limiting, bcrypt password hashing, and a clean
+          permissions split between admin and customer roles in every system I've built.
+        </p>
+        <div class="contact-mini">
+          <a href="tel:+201094703534"><i class="fa-solid fa-phone"></i> 010 9470 3534</a>
+          <a href="mailto:bedoa0808@gmail.com"><i class="fa-solid fa-envelope"></i> bedoa0808@gmail.com</a>
+          <a href="https://wa.me/201094703534" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="kicker" style="justify-content:center">Tech Stack</div>
+    <h2 class="section-heading" style="text-align:center">Skills & Technologies</h2>
+    <div class="skills-grid" style="margin-top:36px">
+      <div class="skill-pill"><i class="fa-brands fa-node-js"></i><span>Node.js</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-server"></i><span>Express.js</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-database"></i><span>PostgreSQL</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-key"></i><span>JWT Auth</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-shield-halved"></i><span>App Security</span></div>
+      <div class="skill-pill"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+      <div class="skill-pill"><i class="fa-brands fa-html5"></i><span>HTML5 / CSS3</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-code-branch"></i><span>Git</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-cloud"></i><span>Railway / Deploy</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-cart-shopping"></i><span>E-Commerce Flows</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-calendar-check"></i><span>Booking Systems</span></div>
+      <div class="skill-pill"><i class="fa-solid fa-mobile-screen"></i><span>Responsive Design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section class="section" id="project">
+  <div class="container">
+    <div class="kicker">Featured Project — 01</div>
+    <h2 class="section-heading">MO BY AHMED MAHMOUD — BMW Workshop Platform</h2>
+
+    <div class="project-hero" style="margin-top:30px">
+      <div class="project-badge"><i class="fa-solid fa-car"></i> Full-Stack Production Platform</div>
+      <div class="project-title">MO BY AHMED MAHMOUD</div>
+      <div class="project-sub">A complete platform for a BMW service & modification workshop in Egypt — bookings, spare parts, and a full admin control panel</div>
+      <p class="project-desc">
+        Built this platform entirely from scratch — a Node.js/Express backend connected to a real PostgreSQL database hosted on Railway,
+        and a pure Vanilla JavaScript frontend with zero frameworks. Includes four complete pages: the main booking site, spare parts store,
+        admin control panel, and customer dashboard. The platform runs two separate authentication systems (admin + customer) and is
+        fully hardened after a comprehensive security audit.
+      </p>
+      <div class="project-stats">
+        <div><span>4</span><small>Full Pages</small></div>
+        <div><span>50+</span><small>API Endpoints</small></div>
+        <div><span>13</span><small>Database Tables</small></div>
+        <div><span>2</span><small>JWT Auth Systems</small></div>
+      </div>
+
+      <!-- PREVIEW TRIGGER -->
+      <div class="preview-trigger-wrap">
+        <button class="btn-preview" id="openPreview">
+          <i class="fa-solid fa-eye"></i> Preview Live Site
+        </button>
+        <a class="btn-live" href="https://steep-salad-0c35.bedoa0808.workers.dev" target="_blank" rel="noopener">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Site
+        </a>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <h4>Complete Booking System</h4>
+        <p>Book quick service, full service, modification & tuning, or home pickup — with real appointment slots and multiple payment options (cash, bank transfer, e-wallet).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h4>Spare Parts E-Store</h4>
+        <p>Browse parts by series, model, and engine. Full shopping cart with server-side price validation to prevent any client-side price tampering.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h4>Full Admin Control Panel</h4>
+        <p>Over 15 management sections: models, spare parts, discounts, bookings, orders, customers, media library, and site settings — all from one dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-user-lock"></i></div>
+        <h4>Customer Account & Dashboard</h4>
+        <p>Real password-based customer login (not just a chassis number), showing vehicle status, total spend, booking history, and a full maintenance log with photos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h4>Comprehensive Security Hardening</h4>
+        <p>Protection against SQL Injection, XSS, and CSV Injection, rate limiting, bcrypt password hashing, and a clean admin/customer permissions split throughout.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-images"></i></div>
+        <h4>Advanced Media Management</h4>
+        <p>Secure file uploads with real MIME type verification, a per-service photo gallery inside each customer's maintenance log, and organized media storage across the platform.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="kicker">Built With</div>
+      <div class="stack-row">
+        <span class="stack-chip">Node.js</span>
+        <span class="stack-chip">Express.js</span>
+        <span class="stack-chip">PostgreSQL</span>
+        <span class="stack-chip">JWT</span>
+        <span class="stack-chip">bcrypt</span>
+        <span class="stack-chip">Vanilla JavaScript</span>
+        <span class="stack-chip">HTML5 / CSS3</span>
+        <span class="stack-chip">GSAP Animations</span>
+        <span class="stack-chip">Railway Deployment</span>
+        <span class="stack-chip">Multer (File Uploads)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELTA-SWEET PROJECT -->
+<section class="section section-alt" id="project2">
+  <div class="container">
+    <div class="kicker">Project 02</div>
+    <h2 class="section-heading">Delta-Sweet — Grocery Delivery Platform</h2>
+
+    <div class="project-hero" style="margin-top:30px;border-color:rgba(31,207,122,.2);background:linear-gradient(135deg,rgba(31,207,122,.05),rgba(21,199,224,.04))">
+      <div class="ds-note"><i class="fa-solid fa-circle-info"></i> Client-Requested: Minimal UI, Low Animation</div>
+      <div class="project-title">DELTA-SWEET</div>
+      <div class="project-sub" style="color:var(--success)">Arabic grocery delivery storefront + full admin dashboard — real-time order sync via SSE</div>
+      <p class="project-desc">
+        A complete delivery web app built with vanilla JavaScript, Express.js, and a flat-file JSON database.
+        Features a customer-facing storefront with cart, promo codes, and order tracking — plus a full admin
+        panel with 10+ management sections. Both pages stay live-synced through Server-Sent Events with no page
+        refresh required. The client specifically requested a clean, minimal UI with restrained animations
+        — a deliberate design decision, not a limitation.
+      </p>
+      <div class="project-stats">
+        <div><span>2</span><small>Full Pages</small></div>
+        <div><span>30+</span><small>API Endpoints</small></div>
+        <div><span>10+</span><small>Admin Sections</small></div>
+        <div><span>SSE</span><small>Real-Time Sync</small></div>
+      </div>
+    </div>
+
+    <!-- Mock screens -->
+    <div class="ds-screens">
+      <div class="ds-screen">
+        <div class="ds-screen-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="ds-screen-label">Customer Storefront</span>
+        </div>
+        <div class="ds-screen-body">
+          <div class="ds-mock-tags">
+            <span class="ds-mock-tag">☕ Hot Drinks</span>
+            <span class="ds-mock-tag">🧊 Cold Drinks</span>
+            <span class="ds-mock-tag">🍫 Chocolate</span>
+            <span class="ds-mock-tag">🍟 Snacks</span>
+          </div>
+          <div class="ds-mock-row" style="width:80%"></div>
+          <div class="ds-mock-row short"></div>
+          <div class="ds-mock-row accent"></div>
+          <div class="ds-mock-row" style="width:65%"></div>
+          <div class="ds-mock-tags" style="margin-top:6px">
+            <span class="ds-mock-tag" style="color:var(--success);border-color:rgba(31,207,122,.3)">🛒 Cart (3 items)</span>
+            <span class="ds-mock-tag">Promo: SWEET10</span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-screen">
+        <div class="ds-screen-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="ds-screen-label">Admin Dashboard</span>
+        </div>
+        <div class="ds-screen-body">
+          <div style="display:flex;gap:16px;margin-bottom:4px">
+            <div class="ds-mock-stat"><span class="num">128</span><span class="lbl">Orders</span></div>
+            <div class="ds-mock-stat"><span class="num">50+</span><span class="lbl">Products</span></div>
+            <div class="ds-mock-stat"><span class="num" style="color:var(--accent-cyan)">LIVE</span><span class="lbl">SSE Sync</span></div>
+          </div>
+          <div class="ds-mock-row" style="width:90%"></div>
+          <div class="ds-mock-row" style="width:70%"></div>
+          <div class="ds-mock-tags" style="margin-top:4px">
+            <span class="ds-mock-tag">Products</span>
+            <span class="ds-mock-tag">Orders</span>
+            <span class="ds-mock-tag">Promos</span>
+            <span class="ds-mock-tag">Branches</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature grid -->
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(31,207,122,.1);border-color:rgba(31,207,122,.2);color:var(--success)"><i class="fa-solid fa-store"></i></div>
+        <h4>Arabic Storefront</h4>
+        <p>Category browsing with emoji chips, image carousel, featured products, search, weekly deals, and a smooth mobile-first cart experience — fully in Arabic with RTL layout.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(31,207,122,.1);border-color:rgba(31,207,122,.2);color:var(--success)"><i class="fa-solid fa-gauge-high"></i></div>
+        <h4>Admin Panel — 10+ Sections</h4>
+        <p>Dashboard with live KPIs, Products CRUD, Categories, Orders management, Customer history, Promo Codes, Deals & Carousel editor, Wallet Numbers, Delivery Settings, and Branches.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(31,207,122,.1);border-color:rgba(31,207,122,.2);color:var(--success)"><i class="fa-solid fa-satellite-dish"></i></div>
+        <h4>Real-Time Sync via SSE</h4>
+        <p>Server-Sent Events keep both pages live without polling. A new order on the storefront instantly fires a toast + notification bell on the admin panel — no refresh needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(31,207,122,.1);border-color:rgba(31,207,122,.2);color:var(--success)"><i class="fa-solid fa-tags"></i></div>
+        <h4>Promo Codes & Wallets</h4>
+        <p>Full promo code engine with usage limits, expiry dates, and live validation. Admin-editable wallet numbers for InstaPay / Vodafone Cash payments with receipt upload support.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(31,207,122,.1);border-color:rgba(31,207,122,.2);color:var(--success)"><i class="fa-solid fa-database"></i></div>
+        <h4>Flat-File JSON Database</h4>
+        <p>Zero external DB dependency — data lives in a single <code style="font-size:12px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px">db.json</code> file, auto-seeded on first run with 50+ products, 10 categories, and full site settings.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(31,207,122,.1);border-color:rgba(31,207,122,.2);color:var(--success)"><i class="fa-solid fa-mobile-screen"></i></div>
+        <h4>Minimal UI by Design</h4>
+        <p>Client brief called for a clean, low-animation, high-readability UI. The design prioritizes speed and clarity over visual flair — a deliberate product decision that I executed faithfully.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="kicker">Built With</div>
+      <div class="stack-row">
+        <span class="stack-chip">Node.js</span>
+        <span class="stack-chip">Express.js</span>
+        <span class="stack-chip">Server-Sent Events</span>
+        <span class="stack-chip">Flat-File JSON DB</span>
+        <span class="stack-chip">Vanilla JavaScript</span>
+        <span class="stack-chip">HTML5 / CSS3</span>
+        <span class="stack-chip">REST API</span>
+        <span class="stack-chip">RTL Arabic UI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT 03 — MR. WALID MATH PLATFORM -->
+<section class="section" id="project3">
+  <div class="container">
+    <div class="kicker">Project 03</div>
+    <h2 class="section-heading">Mr. Walid Math Platform</h2>
+
+    <div class="project-hero" style="margin-top:30px;border-color:rgba(124,108,240,.25);background:linear-gradient(135deg,rgba(124,108,240,.07),rgba(21,199,224,.04))">
+      <div class="project-badge" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.3);color:var(--accent-violet)"><i class="fa-solid fa-graduation-cap"></i> Full-Stack EdTech Platform</div>
+      <div class="project-title">MR. WALID — MATH PLATFORM</div>
+      <div class="project-sub" style="color:var(--accent-violet)">A complete Arabic EdTech platform for secondary school mathematics — subscriptions, AI tutor, quizzes, video lessons, and a full admin control panel</div>
+      <p class="project-desc">
+        A production-grade educational platform serving Egyptian secondary school students across multiple grades and curriculum branches
+        (algebra, calculus, geometry, mechanics). Built on Node.js + Express + MongoDB with JWT auth, session-based device protection, and a
+        Groq-powered AI assistant (LaTeX-formatted math explanations in Egyptian Arabic). Features subscription code activation, lesson video
+        players, embedded PDF viewer, timed quizzes with instant review, student score history, and a real-time admin dashboard with suspension
+        controls. Deployed and live on Hugging Face Spaces.
+      </p>
+      <div class="project-stats">
+        <div><span>6</span><small>Grade Levels</small></div>
+        <div><span>MongoDB</span><small>Database</small></div>
+        <div><span>AI</span><small>Groq LLM Tutor</small></div>
+        <div><span>JWT</span><small>Session Security</small></div>
+      </div>
+      <div style="margin-top:24px">
+        <a href="https://abdooo12x-mrwalid-platform.hf.space" target="_blank" rel="noopener" class="btn primary" style="font-size:13px;padding:12px 24px">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Live Platform
+        </a>
+      </div>
+    </div>
+
+    <!-- Mock screens -->
+    <div class="ds-screens" style="margin-bottom:40px">
+      <div class="ds-screen">
+        <div class="ds-screen-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="ds-screen-label">Student Dashboard</span>
+        </div>
+        <div class="ds-screen-body">
+          <div class="ds-mock-tags">
+            <span class="ds-mock-tag" style="color:var(--accent-violet);border-color:rgba(124,108,240,.3)">📐 Algebra</span>
+            <span class="ds-mock-tag" style="color:var(--accent-violet);border-color:rgba(124,108,240,.3)">📈 Calculus</span>
+            <span class="ds-mock-tag">📏 Geometry</span>
+            <span class="ds-mock-tag">⚙️ Mechanics</span>
+          </div>
+          <div class="ds-mock-row" style="width:85%"></div>
+          <div class="ds-mock-row short"></div>
+          <div class="ds-mock-row" style="background:rgba(124,108,240,.35);width:60%"></div>
+          <div class="ds-mock-tags" style="margin-top:6px">
+            <span class="ds-mock-tag" style="color:var(--success);border-color:rgba(31,207,122,.3)">▶ Video Lesson</span>
+            <span class="ds-mock-tag">📄 PDF Sheet</span>
+            <span class="ds-mock-tag">🧠 Quiz</span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-screen">
+        <div class="ds-screen-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="ds-screen-label">Admin Control Panel</span>
+        </div>
+        <div class="ds-screen-body">
+          <div style="display:flex;gap:16px;margin-bottom:4px">
+            <div class="ds-mock-stat"><span class="num" style="color:var(--accent-violet)">412</span><span class="lbl">Students</span></div>
+            <div class="ds-mock-stat"><span class="num">38</span><span class="lbl">Lessons</span></div>
+            <div class="ds-mock-stat"><span class="num" style="color:var(--accent-cyan)">AI</span><span class="lbl">Tutor Live</span></div>
+          </div>
+          <div class="ds-mock-row" style="width:88%"></div>
+          <div class="ds-mock-row" style="width:72%"></div>
+          <div class="ds-mock-tags" style="margin-top:4px">
+            <span class="ds-mock-tag">Codes</span>
+            <span class="ds-mock-tag">Quizzes</span>
+            <span class="ds-mock-tag">Reports</span>
+            <span class="ds-mock-tag">Suspend</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature grid -->
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.25);color:var(--accent-violet)"><i class="fa-solid fa-robot"></i></div>
+        <h4>Groq-Powered AI Tutor</h4>
+        <p>An in-platform AI assistant specialized in Egyptian math curriculum. Answers text and image questions in Egyptian Arabic dialect with LaTeX-formatted equations, rejects off-topic queries, and includes vision support for photo-based problem solving.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.25);color:var(--accent-violet)"><i class="fa-solid fa-shield-halved"></i></div>
+        <h4>Session-Based Device Security</h4>
+        <p>Every login generates a unique cryptographic session ID stored in MongoDB. If the same account logs in from another device, the old session is instantly invalidated — blocking account sharing without complex 2FA overhead.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.25);color:var(--accent-violet)"><i class="fa-solid fa-ticket"></i></div>
+        <h4>Subscription Code System</h4>
+        <p>Admin generates batch activation codes (e.g. MRW-XXXXX) per grade, month, and curriculum branch. Students redeem codes to unlock content. Used/unused tracking, branch-level access control, and bulk generation all built in.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.25);color:var(--accent-violet)"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <h4>Timed Quizzes with Full Review</h4>
+        <p>Per-lesson and standalone comprehensive exams with configurable durations. Upon submission, students see a detailed review showing correct answers, their choices, per-question explanations, and a score history stored in their profile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.25);color:var(--accent-violet)"><i class="fa-solid fa-gauge-high"></i></div>
+        <h4>Admin Dashboard & Reports</h4>
+        <p>Full admin control: add lessons with YouTube/Drive embeds, upload PDFs, publish quizzes, generate subscription codes, view per-student score history, toggle exam availability live, and suspend/unsuspend accounts with instant effect.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(124,108,240,.1);border-color:rgba(124,108,240,.25);color:var(--accent-violet)"><i class="fa-solid fa-layer-group"></i></div>
+        <h4>Multi-Grade Curriculum Engine</h4>
+        <p>Serves 6 grade levels (Prep 1–3, Secondary 1–3) with content filtered by grade, month, and branch at every layer — API, database queries, and UI. Each student only sees content matching their exact subscription tier.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="kicker">Built With</div>
+      <div class="stack-row">
+        <span class="stack-chip">Node.js</span>
+        <span class="stack-chip">Express.js</span>
+        <span class="stack-chip">MongoDB + Mongoose</span>
+        <span class="stack-chip">JWT Auth</span>
+        <span class="stack-chip">Groq LLM API</span>
+        <span class="stack-chip">bcryptjs</span>
+        <span class="stack-chip">Vanilla JS</span>
+        <span class="stack-chip">RTL Arabic UI</span>
+        <span class="stack-chip">Hugging Face Spaces</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <div class="kicker" style="justify-content:center">Let's Work Together</div>
+      <h2 class="section-heading">Ready to Build Your Next Project?</h2>
+      <p class="muted" style="font-family:Cairo;max-width:480px;margin:0 auto;font-size:15px">
+        Available for new Full-Stack projects — reach out through any of the channels below.
+      </p>
+      <div class="contact-methods">
+        <a class="contact-item" href="tel:+201094703534">
+          <i class="fa-solid fa-phone"></i>
+          <div class="label">Phone</div>
+          <div class="value">01094703534</div>
+        </a>
+        <a class="contact-item" href="https://wa.me/201094703534" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div class="label">WhatsApp</div>
+          <div class="value">Chat Now</div>
+        </a>
+        <a class="contact-item" href="mailto:bedoa0808@gmail.com">
+          <i class="fa-solid fa-envelope"></i>
+          <div class="label">Email</div>
+          <div class="value">bedoa0808@gmail.com</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> Abdelrahman Ahmed Salah — Full-Stack Web Developer. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Navbar scroll shadow
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.boxShadow = scrollY > 40 ? '0 4px 24px rgba(0,0,0,.3)' : 'none';
+}, { passive: true });
+
+// Mobile nav
+const ham = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+ham.addEventListener('click', () => { mobileNav.classList.toggle('open'); });
+document.querySelectorAll('.mlink').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+// Preview Modal
+const overlay   = document.getElementById('previewOverlay');
+const openBtn   = document.getElementById('openPreview');
+const closeBtn  = document.getElementById('previewClose');
+const iframe    = document.getElementById('previewIframe');
+const loader    = document.getElementById('previewLoader');
+let iframeLoaded = false;
+
+function openModal() {
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!iframeLoaded) {
+    iframe.src = iframe.dataset.src;
+    iframe.addEventListener('load', () => {
+      loader.style.opacity = '0';
+      loader.style.pointerEvents = 'none';
+      setTimeout(() => { loader.style.display = 'none'; }, 420);
+    }, { once: true });
+    iframeLoaded = true;
+  }
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+openBtn.addEventListener('click', openModal);
+closeBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
