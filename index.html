@@ -217,6 +217,7 @@ a{color:inherit;text-decoration:none}
       <a href="#project">Project 01</a>
       <a href="#project2">Project 02</a>
       <a href="#project3">Project 03</a>
+      <a href="#project4">Project 04</a>
       <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="nav-cta" style="display:none" id="navCta">Hire Me</a>
@@ -231,6 +232,7 @@ a{color:inherit;text-decoration:none}
   <a href="#project" class="mlink">Project 01</a>
   <a href="#project2" class="mlink">Project 02</a>
   <a href="#project3" class="mlink">Project 03</a>
+  <a href="#project4" class="mlink">Project 04</a>
   <a href="#contact" class="mlink">Contact</a>
 </div>
 
@@ -683,6 +685,126 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
+
+<!-- PROJECT 04 — SUPPLIER & INVOICE MANAGEMENT SYSTEM -->
+<section class="section section-alt" id="project4">
+  <div class="container">
+    <div class="kicker">Project 04</div>
+    <h2 class="section-heading">Supplier & Invoice Management System</h2>
+
+    <div class="project-hero" style="margin-top:30px;border-color:rgba(214,162,28,.25);background:linear-gradient(135deg,rgba(214,162,28,.06),rgba(21,199,224,.04))">
+      <div class="project-badge"><i class="fa-solid fa-building-lock"></i> Internal Business Tool — Not Publicly Hosted</div>
+      <div class="project-title">SUPPLIER &amp; INVOICE SYSTEM</div>
+      <div class="project-sub">A two-role internal accounting system for tracking supplier invoices, returns, and running balances — with cent-accurate financial logic</div>
+      <p class="project-desc">
+        A private backend-heavy system built for a workshop to track what's owed to each supplier. One role delivers invoices and
+        processes returns; the other manages discounts, payments, and financial finalization — a permissions split enforced at the API
+        level, not just in the UI. Every supplier keeps a single running "batch" that accumulates invoices until it's settled to exactly
+        zero and locked into the archive. All money math runs on fixed-point decimals instead of floats, and the core financial rules are
+        covered by an automated test suite rather than left to manual QA.
+      </p>
+      <div class="project-stats">
+        <div><span>2</span><small>Role-Based Auth</small></div>
+        <div><span>Decimal</span><small>Cent-Accurate Math</small></div>
+        <div><span>0</span><small>Float Rounding Errors</small></div>
+        <div><span>Jest</span><small>Automated Test Suite</small></div>
+      </div>
+    </div>
+
+    <!-- Mock screens -->
+    <div class="ds-screens" style="margin-bottom:40px">
+      <div class="ds-screen">
+        <div class="ds-screen-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="ds-screen-label">Invoice Delivery (Islam)</span>
+        </div>
+        <div class="ds-screen-body">
+          <div class="ds-mock-tags">
+            <span class="ds-mock-tag" style="color:var(--accent-gold);border-color:rgba(214,162,28,.3)">📦 Deliver Invoice</span>
+            <span class="ds-mock-tag" style="color:var(--accent-gold);border-color:rgba(214,162,28,.3)">↩ Process Return</span>
+          </div>
+          <div class="ds-mock-row" style="width:80%"></div>
+          <div class="ds-mock-row short"></div>
+          <div class="ds-mock-row" style="background:rgba(214,162,28,.25);width:45%"></div>
+          <div class="ds-mock-tags" style="margin-top:6px">
+            <span class="ds-mock-tag">Item · Qty · Price</span>
+            <span class="ds-mock-tag">Auto Line Total</span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-screen">
+        <div class="ds-screen-bar">
+          <span class="wd wd-r"></span><span class="wd wd-y"></span><span class="wd wd-g"></span>
+          <span class="ds-screen-label">Batch & Finalize (Ahmed)</span>
+        </div>
+        <div class="ds-screen-body">
+          <div style="display:flex;gap:16px;margin-bottom:4px">
+            <div class="ds-mock-stat"><span class="num" style="color:var(--accent-gold)">60.00</span><span class="lbl">Total</span></div>
+            <div class="ds-mock-stat"><span class="num">10.00</span><span class="lbl">Discount</span></div>
+            <div class="ds-mock-stat"><span class="num" style="color:var(--success)">0.00</span><span class="lbl">Remaining</span></div>
+          </div>
+          <div class="ds-mock-row" style="width:100%"></div>
+          <div class="ds-mock-row" style="width:70%"></div>
+          <div class="ds-mock-tags" style="margin-top:4px">
+            <span class="ds-mock-tag">Archive</span>
+            <span class="ds-mock-tag">Stats</span>
+            <span class="ds-mock-tag">Date-Range Reports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature grid -->
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(214,162,28,.1);border-color:rgba(214,162,28,.25);color:var(--accent-gold)"><i class="fa-solid fa-user-group"></i></div>
+        <h4>Two-Role Permission Split</h4>
+        <p>One account delivers invoices and handles returns; the other controls discounts, payments, and finalization. Enforced server-side with 403s on every mismatched route, not just hidden UI buttons.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(214,162,28,.1);border-color:rgba(214,162,28,.25);color:var(--accent-gold)"><i class="fa-solid fa-layer-group"></i></div>
+        <h4>Running Batch Per Supplier</h4>
+        <p>Each supplier holds one open batch that accumulates invoices over time. Totals and remaining balance are always derived live from invoice items — never stored — so a return can never leave a stale number behind.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(214,162,28,.1);border-color:rgba(214,162,28,.25);color:var(--accent-gold)"><i class="fa-solid fa-rotate-left"></i></div>
+        <h4>Item-Level Returns</h4>
+        <p>Returns are tracked per invoice line item, validated against the remaining returnable quantity, and instantly reflected in the batch total and a dedicated return log — no manual recalculation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(214,162,28,.1);border-color:rgba(214,162,28,.25);color:var(--accent-gold)"><i class="fa-solid fa-lock"></i></div>
+        <h4>Zero-Remaining Finalization</h4>
+        <p>A batch can only be locked into the archive once total minus cumulative discount minus paid equals exactly zero — enforced with fixed-point decimals so cent-level drift can never sneak a batch through.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(214,162,28,.1);border-color:rgba(214,162,28,.25);color:var(--accent-gold)"><i class="fa-solid fa-box-archive"></i></div>
+        <h4>Archive, Stats & Reports</h4>
+        <p>Finalized batches are searchable per supplier with full invoice/return breakdowns, a stats dashboard totals paid/discounted/remaining across all history, and a date-range report filters activity by supplier or globally.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(214,162,28,.1);border-color:rgba(214,162,28,.25);color:var(--accent-gold)"><i class="fa-solid fa-vial-circle-check"></i></div>
+        <h4>Automated Test Coverage</h4>
+        <p>Jest + Supertest integration tests exercise real API flows end to end — role permission boundaries, cumulative discount edge cases, over-return rejection, and decimal precision under repeated operations.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="kicker">Built With</div>
+      <div class="stack-row">
+        <span class="stack-chip">Node.js</span>
+        <span class="stack-chip">Express.js</span>
+        <span class="stack-chip">MySQL + Prisma ORM</span>
+        <span class="stack-chip">JWT (httpOnly Cookies)</span>
+        <span class="stack-chip">Zod Validation</span>
+        <span class="stack-chip">bcryptjs</span>
+        <span class="stack-chip">Decimal-Safe Money Math</span>
+        <span class="stack-chip">Jest + Supertest</span>
+        <span class="stack-chip">Vanilla JS</span>
+        <span class="stack-chip">RTL Arabic UI</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- CONTACT -->
 <section class="section section-alt" id="contact">
